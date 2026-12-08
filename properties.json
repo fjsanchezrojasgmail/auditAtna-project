@@ -1,0 +1,13 @@
+{
+    "resourceType": "Parameters",
+    "parameter": [
+        {
+            "name": "maxPrescriptionValidity",
+            "valueInteger": 30
+        },
+        {
+            "name": "maxReimbursementRequest",
+            "valueInteger": 15
+        }
+    ]
+}

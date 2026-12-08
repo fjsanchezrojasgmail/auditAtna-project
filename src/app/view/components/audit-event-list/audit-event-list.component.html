@@ -1,0 +1,201 @@
+<div class="audit-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Audit Events</h1>
+            <p>FHIR security and activity monitoring</p>
+        </div>
+
+        <p-button
+            label="Clear filters"
+            icon="pi pi-filter-slash"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="clearFilters()">
+        </p-button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-panel">
+
+        <input
+            pInputText
+            [(ngModel)]="searchValue"
+            placeholder="Search events, users, resources..."
+            class="search-input"
+        />
+
+        <p-select
+            [options]="outcomeOptions"
+            [(ngModel)]="selectedOutcome"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Outcome"
+            [showClear]="true">
+        </p-select>
+
+        <p-select
+            [options]="actionOptions"
+            [(ngModel)]="selectedAction"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Action"
+            [showClear]="true">
+        </p-select>
+
+        <p-datepicker
+            [(ngModel)]="dateRange"
+            selectionMode="range"
+            [readonlyInput]="true"
+            placeholder="Date range"
+            [showIcon]="true">
+        </p-datepicker>
+
+    </div>
+
+    <!-- Events table -->
+    <p-table
+        #dt
+        [value]="events"
+        dataKey="id"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+        [globalFilterFields]="[
+            'id',
+            'agent',
+            'resource',
+            'application',
+            'ipAddress'
+        ]"
+        [rowHover]="true"
+        [showGridlines]="false"
+        [stripedRows]="true"
+        sortField="date"
+        [sortOrder]="-1">
+
+        <ng-template #caption>
+            <div class="table-caption">
+                <span>Audit history</span>
+
+                <input
+                    pInputText
+                    [value]="searchValue"
+                    (input)="dt.filterGlobal(
+                        $any($event.target).value,
+                        'contains'
+                    )"
+                    placeholder="Search..."
+                />
+            </div>
+        </ng-template>
+
+        <ng-template #header>
+            <tr>
+                <th pSortableColumn="date">
+                    Date
+                    <p-sortIcon field="date" />
+                </th>
+
+                <th pSortableColumn="agent">
+                    Agent
+                    <p-sortIcon field="agent" />
+                </th>
+
+                <th pSortableColumn="action">
+                    Action
+                    <p-sortIcon field="action" />
+                </th>
+
+                <th>Resource</th>
+
+                <th>Application</th>
+
+                <th>Outcome</th>
+
+                <th></th>
+            </tr>
+        </ng-template>
+
+        <ng-template #body let-event>
+            <tr>
+                <td>
+                    {{ event.date | auditDate }}
+                </td>
+
+                <td>{{ event.agent || 'Unknown' }}</td>
+
+                <td>
+                    <p-tag
+                        [value]="event.action"
+                        severity="info">
+                    </p-tag>
+                </td>
+
+                <td>{{ event.resource || 'N/A' }}</td>
+
+                <td>{{ event.application || 'N/A' }}</td>
+
+                <td>
+                    <p-tag
+                        [value]="getOutcomeLabel(event.outcome)"
+                        [severity]="getOutcomeSeverity(event.outcome)">
+                    </p-tag>
+                </td>
+
+                <td>
+                    <p-button
+                        icon="pi pi-eye"
+                        severity="secondary"
+                        pTooltip="Ver detalles del evento"
+                        tooltipPosition="top"
+                        [text]="true"
+                        (onClick)="openDetails(event)">
+                    </p-button>
+                </td>
+            </tr>
+        </ng-template>
+
+        <ng-template #emptymessage>
+            <tr>
+                <td colspan="7">
+                    No audit events found.
+                </td>
+            </tr>
+        </ng-template>
+
+    </p-table>
+
+</div>
+
+<!-- Event details -->
+<p-dialog
+    [(visible)]="detailVisible"
+    [modal]="true"
+    [style]="{ width: '650px', maxWidth: '95vw' }"
+    header="Audit Event Details">
+
+    @if (selectedEvent; as event) {
+        <div class="event-details">
+
+            <h3>{{ event.type }}</h3>
+
+            <p><strong>ID:</strong> {{ event.id }}</p>
+            <p><strong>Date:</strong> {{ event.date | auditDate }}</p>
+            <p><strong>Agent:</strong> {{ event.agent }}</p>
+            <p><strong>Action:</strong> {{ event.action }}</p>
+            <p><strong>Resource:</strong> {{ event.resource }}</p>
+            <p><strong>Application:</strong> {{ event.application }}</p>
+            <p><strong>IP:</strong> {{ event.ipAddress }}</p>
+
+            <p-tag
+                [value]="getOutcomeLabel(event.outcome)"
+                [severity]="getOutcomeSeverity(event.outcome)">
+            </p-tag>
+
+            <p>{{ event.outcomeDescription }}</p>
+
+        </div>
+    }
+
+</p-dialog>
