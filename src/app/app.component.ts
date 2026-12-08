@@ -3,11 +3,11 @@ import { Component, OnInit, inject } from '@angular/core'
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuditService } from './services/AtnaRegistrationServiceUpdated.service';
 import { ButtonModule } from 'primeng/button';
-
+import { TooltipModule } from 'primeng/tooltip';
 import { BadgeModule } from 'primeng/badge';
 import { Popover, PopoverModule } from 'primeng/popover';
 import { AvatarModule } from 'primeng/avatar';
-
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { forkJoin, of } from 'rxjs';
 import { catchError, finalize } from 'rxjs/operators';
 import { CacheService } from './services/CacheService.service';
@@ -27,6 +27,8 @@ import { DatePipe } from '@angular/common';
     AvatarModule,
     BadgeModule,
     PopoverModule,
+    TooltipModule,
+    ProgressSpinnerModule,
     DatePipe
   ],
   templateUrl: './app.component.html',

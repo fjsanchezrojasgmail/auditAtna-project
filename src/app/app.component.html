@@ -62,7 +62,9 @@
 
 
         <i class="pi pi-bell" style="font-size: 30px;" pBadge [value]="unreadCount > 0 ? unreadCount.toString() : ''" severity="danger"
-          (click)="messagePopover.toggle($event)">
+          (click)="messagePopover.toggle($event)" [pTooltip]="unreadCount === 1
+        ? 'Tienes un mensaje pendiente'
+        : 'Tienes ' + unreadCount + ' mensajes pendientes'">
         </i>
 
         <!-- Desplegable de mensajes -->

@@ -13,6 +13,7 @@ import { AuditDatePipe } from '../../pipes/audit-date-pipe';
 import { AuditService } from '../../../services/AtnaRegistrationServiceUpdated.service';
 import { mapAuditEvent } from '../../mapper/map-audit-event';
 import { TooltipModule } from 'primeng/tooltip';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 
 
@@ -29,6 +30,7 @@ import { TooltipModule } from 'primeng/tooltip';
     DatePickerModule,
     ButtonModule,
     DialogModule,
+    ProgressSpinnerModule,
     AuditDatePipe
   ],
   templateUrl: './audit-event-list.component.html'
@@ -78,7 +80,10 @@ export class AuditEventListComponent implements OnInit {
   }
 
 loadEvents(): void {
+
     this.loading = true;
+
+    setTimeout(() => {
 
     this.auditEventService.getEvents().subscribe({
         next: (data) => {
@@ -93,6 +98,8 @@ loadEvents(): void {
             this.loading = false;
         }
     });
+
+  }, 5000);
 }
 
   getOutcomeSeverity(outcome: string):

@@ -54,6 +54,17 @@
     </div>
 
     <!-- Events table -->
+
+    @if (loading) {
+        <div style="text-align: center;" class="loading-container">
+            <p-progressSpinner
+                strokeWidth="4"
+                animationDuration=".8s">
+            </p-progressSpinner>
+        </div>
+    }
+
+
     <p-table
         #dt
         [value]="events"
@@ -165,6 +176,7 @@
         </ng-template>
 
     </p-table>
+
 
 </div>
 
