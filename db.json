@@ -1253,6 +1253,330 @@
         "site": "Sistema FHIR"
       },
       "id": "zU4IU4u"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:07:10.751Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "s9x59Nz"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:07:49.486Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "ExJjIpL"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:13:57.041Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "T0bwP-Y"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:14:09.025Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "QV50HB5"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:15:05.082Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "IUcJwTX"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:15:16.223Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "TlDo8fX"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:16:17.256Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "vTlgfMi"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:17:18.094Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "LYvE0lI"
+    },
+    {
+      "resourceType": "AuditEvent",
+      "type": {
+        "system": "http://terminology.hl7.org/CodeSystem/audit-event-type",
+        "code": "110100",
+        "display": "Application Activity"
+      },
+      "subtype": [
+        {
+          "system": "https://fhir.example.com/CodeSystem/application-lifecycle",
+          "code": "startup",
+          "display": "Application Startup"
+        }
+      ],
+      "action": "I",
+      "recorded": "2026-12-08T19:17:45.498Z",
+      "outcome": "0",
+      "outcomeDesc": "Aplicación iniciada correctamente",
+      "agent": [
+        {
+          "requestor": true,
+          "name": "FHIR R4 Audit System",
+          "who": {
+            "reference": "Device/mi-aplicacion"
+          }
+        }
+      ],
+      "source": {
+        "observer": {
+          "reference": "Device/mi-aplicacion",
+          "display": "FHIR R4 Audit System"
+        },
+        "site": "Sistema FHIR"
+      },
+      "id": "2H1m_2f"
     }
   ]
 }

@@ -61,7 +61,7 @@
 
 
 
-        <i class="pi pi-bell text-5xl notification-bell" pBadge [value]="unreadCount > 0 ? unreadCount.toString() : ''" severity="danger"
+        <i class="pi pi-bell" style="font-size: 30px;" pBadge [value]="unreadCount > 0 ? unreadCount.toString() : ''" severity="danger"
           (click)="messagePopover.toggle($event)">
         </i>
 
